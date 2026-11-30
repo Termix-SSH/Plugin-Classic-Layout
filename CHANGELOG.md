@@ -2,6 +2,10 @@
 
 ## 1.2.1
 
+### Fixed
+
+- Hosts stopped pulsing as checking when host status checks are turned off
+
 ## 1.2.0
 
 ### Added
