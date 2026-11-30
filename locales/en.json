@@ -660,6 +660,8 @@
         "closeToTray": "Close to tray",
         "closeToTrayDesc": "Closing the window keeps Termix running in the tray so your connections stay open. Turn it off to quit when you close the window.",
         "closeToTraySaveFailed": "Could not save the setting",
+        "hardwareAcceleration": "Hardware acceleration",
+        "hardwareAccelerationDesc": "Use the graphics card to draw Termix. Turn it off if the window flickers or goes blank. Takes effect after a restart.",
         "presetClearOverrides": "Reset all",
         "presetOverridesTitle": "Customized",
         "presetRevertArea": "Revert",

@@ -2,6 +2,10 @@
 
 ## 1.2.1
 
+### Changed
+
+- Desktop app settings: a switch to turn hardware acceleration off
+
 ### Fixed
 
 - Hosts stopped pulsing as checking when host status checks are turned off
