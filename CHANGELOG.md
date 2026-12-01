@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Group host click settings and label the desktop connection source
 - Desktop app settings: a switch to turn hardware acceleration off
 
 ### Fixed
