@@ -22,6 +22,17 @@ const hidden = (root: HTMLElement, id: string) =>
   root.querySelector(`#${id}`)!.hasAttribute(HIDDEN_ATTR);
 
 describe("filterSettingsPage", () => {
+  it("finds a plugin section by its label when its content is in a frame", () => {
+    const root = document.createElement("div");
+    root.innerHTML = `
+      <section data-section="tmux" data-search-label="Tmux Monitor" id="a"><iframe></iframe></section>
+      <section data-section="docker" data-search-label="Docker" id="b"><iframe></iframe></section>
+    `;
+    expect(filterSettingsPage(root, "tmux", "[data-section]")).toBe(1);
+    expect(hidden(root, "a")).toBe(false);
+    expect(hidden(root, "b")).toBe(true);
+  });
+
   it("treats tile cards as blocks", () => {
     const root = document.createElement("div");
     root.innerHTML = `

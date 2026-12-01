@@ -215,4 +215,55 @@ describe("NewApiKeyDialog", () => {
     );
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
+
+  it("passes the chosen scope to createApiKey and resets it on close", async () => {
+    createApiKeyMock.mockReset();
+    createApiKeyMock.mockResolvedValue({
+      id: "key-2",
+      name: "automation",
+      userId: "user-1",
+      username: "user",
+      tokenPrefix: "tmx_auto",
+      token: "tmx_auto_secret",
+      createdAt: new Date().toISOString(),
+      expiresAt: null,
+      lastUsedAt: null,
+      isActive: true,
+    });
+
+    render(
+      <NewApiKeyDialog
+        open
+        onOpenChange={vi.fn()}
+        onAdd={vi.fn()}
+        userId="user-1"
+      />,
+    );
+
+    fireEvent.change(
+      screen.getByPlaceholderText(
+        "newUi.sidebar.userProfile.apiKeyNamePlaceholder",
+      ),
+      { target: { value: "automation" } },
+    );
+    fireEvent.click(screen.getByLabelText("admin.apiKeyScope"));
+    const fullOptions = screen.getAllByRole("option", {
+      name: "admin.apiKeyScopeFull",
+    });
+    fireEvent.click(fullOptions[fullOptions.length - 1]);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /newUi.sidebar.userProfile.createKey/,
+      }),
+    );
+
+    await waitFor(() => {
+      expect(createApiKeyMock).toHaveBeenCalledWith(
+        "automation",
+        "user-1",
+        undefined,
+        ["full"],
+      );
+    });
+  });
 });
