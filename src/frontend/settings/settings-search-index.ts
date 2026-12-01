@@ -373,6 +373,12 @@ export const SETTINGS_SEARCH_INDEX: Record<string, string[]> = {
     "placeholders.enterPassword",
   ],
   "api-keys": [
+    "admin.apiKeyScope",
+    "admin.apiKeyScopeFull",
+    "admin.apiKeyScopeHint",
+    "admin.apiKeyScopeRead",
+    "admin.apiKeyScopeReadAll",
+    "admin.apiKeyScopeRun",
     "admin.revokeKey",
     "admin.revokeKeyConfirm",
     "newUi.sidebar.userProfile.apiKeyActive",

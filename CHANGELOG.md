@@ -9,6 +9,7 @@
 ### Fixed
 
 - Hosts stopped pulsing as checking when host status checks are turned off
+- API keys made from your account or a user's page can now pick their access, instead of always being read only
 
 ## 1.2.0
 
