@@ -1046,6 +1046,7 @@
     "rowButtons": "Buttons on host rows",
     "modeOnly": "Only the host page",
     "clickOpens": "Click opens",
+    "folderNestingHint": "Folder/Sub",
     "clickOpensDesc": "What a click on a host runs. Pick something else for one host from its menu.",
     "clickAuto": "The first way to connect",
     "useDefaultNamed": "Default ({{name}})",
