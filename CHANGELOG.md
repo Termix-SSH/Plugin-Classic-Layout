@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Right clicking a tab menu item closes the menu
+
 - Plugin apps, tabs and host actions with an icon Termix can't draw show the plugin icon instead of crashing the layout
 
 ## 1.2.1

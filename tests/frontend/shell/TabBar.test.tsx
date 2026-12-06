@@ -340,6 +340,15 @@ describe("TabBar edit host", () => {
     return { ...view, onEditHost };
   }
 
+  it("dismisses the menu on a second right click without running the action", () => {
+    const { getByText, queryByText, onEditHost } = openMenu({ hosts: [host] });
+    expect(fireEvent.contextMenu(getByText("hosts.editHostAction"))).toBe(
+      false,
+    );
+    expect(queryByText("hosts.editHostAction")).toBeNull();
+    expect(onEditHost).not.toHaveBeenCalled();
+  });
+
   it("opens the saved host's editor from the tab menu", () => {
     const saved = { ...host, name: "web-01 (renamed)" };
     const { getByText, onEditHost } = openMenu({ hosts: [saved] });

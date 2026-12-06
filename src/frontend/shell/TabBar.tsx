@@ -759,6 +759,11 @@ export function TabBar({
           return (
             <div
               data-context-menu
+              onContextMenu={(event) => {
+                event.preventDefault();
+                setContextTabId(null);
+                setContextPos(null);
+              }}
               style={{
                 position: "fixed",
                 left: Math.max(4, menuLeft),
