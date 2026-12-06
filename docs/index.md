@@ -4,6 +4,8 @@ Classic Layout is the default Termix layout. It draws the whole app, so it is al
 
 The icon rail on the left opens the host list, credentials, Quick Connect and the panels other plugins add. The sidebar next to it can be resized, and any panel that allows it can also open in a right dock. Tabs sit in the tab bar, and a tab can be split into panes.
 
+Long tab titles end in ... and show in full when you hover. Set how wide a title can get in Settings, Tab Title Width: Small, Medium (the default), Large or No limit.
+
 In the Simple and Balanced presets the rail holds the core panels and the apps you pin. Every other app is in All apps at the bottom of the rail, and in search. Pin an app from All apps, or right-click it to pin it, unpin it or open its settings. Advanced puts every app on the rail.
 
 The Dashboard, Manage and Settings screens open as tabs. The command palette opens with its shortcut and finds hosts, tabs, settings and actions. On a phone the rail becomes a bottom bar.
