@@ -1,11 +1,14 @@
 # Changelog
 
-## 1.2.2
+## 1.3.0
+
+### Added
+
+- Tab Title Width setting: long tab titles end in an ellipsis at the chosen width and show in full on hover
 
 ### Fixed
 
 - Right clicking a tab menu item closes the menu
-
 - Plugin apps, tabs and host actions with an icon Termix can't draw show the plugin icon instead of crashing the layout
 
 ## 1.2.1
