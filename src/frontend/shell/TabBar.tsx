@@ -56,6 +56,7 @@ import {
   PanelRight,
   MoreHorizontal,
 } from "lucide-react";
+import { PluginIcon } from "../plugin-icon";
 
 /** How far below the bar a dragged tab has to go before it drags into the view. */
 const DRAG_OUT_DISTANCE = 16;
@@ -543,7 +544,10 @@ export function TabBar({
                           className="flex items-center justify-center size-5 md:size-4 rounded-sm transition-colors text-muted-foreground hover:text-foreground hover:bg-muted"
                         >
                           {contribution.icon && (
-                            <contribution.icon className="size-3" />
+                            <PluginIcon
+                              icon={contribution.icon}
+                              className="size-3"
+                            />
                           )}
                         </button>
                       )}
@@ -818,7 +822,7 @@ export function TabBar({
                     }}
                   >
                     {contribution.icon && (
-                      <contribution.icon className="size-3" />
+                      <PluginIcon icon={contribution.icon} className="size-3" />
                     )}
                     {t(contribution.titleKey)}
                   </button>
