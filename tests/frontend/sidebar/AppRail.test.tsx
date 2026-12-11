@@ -341,6 +341,38 @@ describe("AppRail apps menu", () => {
     expect(within(dialog).getByText("test.inbox")).toBeTruthy();
   });
 
+  it("draws the rail and All apps when a plugin app has no usable icon", async () => {
+    pins.appsMenu = true;
+    pins.pinned = new Set(["drawn-pinned"]);
+    // What Termix 26.12.0 hands a layout for an icon that is not a Lucide icon.
+    registerRailItem({
+      id: "drawn-pinned",
+      icon: undefined as never,
+      labelKey: "test.pinned",
+      pluginId: "demo",
+    });
+    registerRailItem({
+      id: "drawn",
+      icon: undefined as never,
+      labelKey: "test.drawn",
+      pluginId: "demo",
+    });
+    registerRailItem({
+      id: "element",
+      icon: (<Bell />) as never,
+      labelKey: "test.element",
+      pluginId: "demo",
+    });
+    renderRail();
+    expect(screen.getByTitle("test.pinned")).toBeTruthy();
+
+    await userEvent.click(screen.getByTitle("nav.allApps"));
+    const dialog = screen.getByRole("dialog", { name: "nav.allApps" });
+    expect(within(dialog).getByText("test.drawn")).toBeTruthy();
+    expect(dialog.querySelectorAll(".lucide-puzzle")).toHaveLength(1);
+    expect(dialog.querySelectorAll(".lucide-bell")).toHaveLength(1);
+  });
+
   it("hides the pin buttons when the admin locked the rail", async () => {
     pins.appsMenu = true;
     pins.locked = true;

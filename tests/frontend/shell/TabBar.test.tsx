@@ -75,6 +75,7 @@ vi.mock("@termix-ssh/plugin-sdk/ui", async (importOriginal) => {
 });
 
 import { TabBar } from "../../../src/frontend/shell/TabBar";
+import { saveTabTitleWidth } from "../../../src/frontend/shell/tab-title-width";
 
 afterEach(cleanup);
 
@@ -200,6 +201,28 @@ describe("TabBar long tab titles", () => {
 
     expect(within(tabRoot).getByLabelText("nav.refreshTab")).toBeTruthy();
     expect(within(tabRoot).getByLabelText("nav.close")).toBeTruthy();
+  });
+
+  it("caps the title at the default width with an ellipsis", () => {
+    localStorage.removeItem("tabTitleMaxWidth");
+    const { getByText } = render(<TabBar {...props({ tabs: longTabs })} />);
+    const title = getByText(longName);
+
+    expect(title.style.maxWidth).toBe("200px");
+    expect(title.classList.contains("truncate")).toBe(true);
+  });
+
+  it("follows the tab title width setting", () => {
+    localStorage.removeItem("tabTitleMaxWidth");
+    const { getByText } = render(<TabBar {...props({ tabs: longTabs })} />);
+
+    act(() => saveTabTitleWidth("small"));
+    expect(getByText(longName).style.maxWidth).toBe("120px");
+    act(() => saveTabTitleWidth("large"));
+    expect(getByText(longName).style.maxWidth).toBe("320px");
+    act(() => saveTabTitleWidth("none"));
+    expect(getByText(longName).style.maxWidth).toBe("");
+    localStorage.removeItem("tabTitleMaxWidth");
   });
 
   it("still shows a short name in full", () => {
@@ -339,6 +362,15 @@ describe("TabBar edit host", () => {
     fireEvent.contextMenu(view.getByText("web-01"));
     return { ...view, onEditHost };
   }
+
+  it("dismisses the menu on a second right click without running the action", () => {
+    const { getByText, queryByText, onEditHost } = openMenu({ hosts: [host] });
+    expect(fireEvent.contextMenu(getByText("hosts.editHostAction"))).toBe(
+      false,
+    );
+    expect(queryByText("hosts.editHostAction")).toBeNull();
+    expect(onEditHost).not.toHaveBeenCalled();
+  });
 
   it("opens the saved host's editor from the tab menu", () => {
     const saved = { ...host, name: "web-01 (renamed)" };
