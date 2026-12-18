@@ -81,6 +81,22 @@ describe("collectVisibleRows", () => {
     ).toEqual(["prod", "hera"]);
   });
 
+  it("searches credentials with no username without crashing", () => {
+    const folders: CredentialFolder[] = [
+      {
+        name: "prod",
+        children: [
+          cred("deploy key", { username: null as unknown as string }),
+          cred("zeus", { username: "root" }),
+        ],
+      },
+    ];
+    expect(collectVisibleRows(folders, "zzz", new Set())).toEqual([]);
+    expect(
+      collectVisibleRows(folders, "ROOT", new Set()).map((r) => r.item.name),
+    ).toEqual(["prod", "zeus"]);
+  });
+
   it("omits empty folders entirely", () => {
     const folders: CredentialFolder[] = [{ name: "empty", children: [] }];
     expect(collectVisibleRows(folders, "", new Set(["empty"]))).toEqual([]);

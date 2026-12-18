@@ -20,7 +20,7 @@ export function isFolder(
 function credentialMatchesQuery(cred: Credential, query: string) {
   return (
     cred.name.toLowerCase().includes(query) ||
-    cred.username.toLowerCase().includes(query) ||
+    (cred.username ?? "").toLowerCase().includes(query) ||
     cred.tags?.some((t) => t.toLowerCase().includes(query))
   );
 }
