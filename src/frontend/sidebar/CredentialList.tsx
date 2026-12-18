@@ -26,6 +26,19 @@ import { credentialPassesFilters, sortCredentials } from "./credential-sort";
 
 const UNCATEGORIZED = "Uncategorized";
 
+/** Matches a credential by name or username. Username is null when unset. */
+export function filterCredentialsBySearch(
+  credentials: Credential[],
+  search: string,
+): Credential[] {
+  const needle = search.toLowerCase();
+  return credentials.filter(
+    (c) =>
+      c.name.toLowerCase().includes(needle) ||
+      (c.username ?? "").toLowerCase().includes(needle),
+  );
+}
+
 /**
  * The credentials sidebar list. Editing happens in the Manage tab; this keeps
  * the tree, its folder moves and the quick actions on each row.
@@ -96,12 +109,7 @@ export function CredentialList({
     };
   }, []);
 
-  const needle = search.toLowerCase();
-  const searched = credentials.filter(
-    (c) =>
-      c.name.toLowerCase().includes(needle) ||
-      c.username.toLowerCase().includes(needle),
-  );
+  const searched = filterCredentialsBySearch(credentials, search);
   const filtered = sortCredentials(
     filter
       ? searched.filter((c) => credentialPassesFilters(c, filter))
