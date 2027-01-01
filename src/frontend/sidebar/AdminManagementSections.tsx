@@ -173,8 +173,8 @@ export function AdminUsersSection({
             )}
           </div>
         </div>
-        <div className="flex items-center gap-2 py-2 border-b border-border">
-          <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2 py-2 border-b border-border">
+          <div className="min-w-0 flex-1 basis-40">
             <PanelSearch
               value={search}
               onChange={onSearchChange}
@@ -189,7 +189,7 @@ export function AdminUsersSection({
                 onStatusChange(e.target.value as UserStatusFilter | "")
               }
               aria-label={t("admin.userStatusFilter")}
-              className="h-7 border border-border bg-(--field) px-2 text-xs text-foreground outline-none"
+              className="h-7 w-auto max-w-full border border-border bg-(--field) px-2 text-xs text-foreground outline-none"
             >
               <option value="">{t("admin.userStatusAll")}</option>
               <option value="active">{t("admin.userStatusActive")}</option>
